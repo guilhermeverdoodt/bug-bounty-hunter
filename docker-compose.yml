@@ -1,0 +1,15 @@
+version: "3.8"
+
+services:
+  hunter:
+    build: .
+    container_name: bug-bounty-hunter
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - hunter-data:/data
+    environment:
+      - BH_DATA_DIR=/data
+
+volumes:
+  hunter-data:
